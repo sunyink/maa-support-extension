@@ -125,6 +125,21 @@ async function jump(target: ToolkitJumpTarget) {
           </template>
           {{ t('maa.control.tooltip.toggle-save-on-error') }}
         </Tooltip>
+        <Tooltip v-if="hostState.saveRaw !== undefined" trigger="hover">
+          <template #trigger>
+            <n-button
+              :disabled="!!loading"
+              :loading="loading === 'switch-save-raw'"
+              @click="jump('switch-save-raw')"
+              size="small"
+              :type="hostState.saveRaw ? 'warning' : 'default'"
+              :ghost="hostState.saveRaw"
+            >
+              {{ t('maa.control.toolkit.toggle-save-raw') }}
+            </n-button>
+          </template>
+          {{ t('maa.control.tooltip.toggle-save-raw') }}
+        </Tooltip>
         <Tooltip trigger="hover">
           <template #trigger>
             <n-button
