@@ -89,6 +89,10 @@ export class WebviewControlService extends BaseService {
               serverService.switchSaveOnError()
               this.pushState()
               break
+            case 'switch-save-raw':
+              serverService.switchSaveRaw()
+              this.pushState()
+              break
             case 'activate-shortcuts':
               await shortcutService.activate()
               this.pushState()
@@ -322,6 +326,7 @@ export class WebviewControlService extends BaseService {
       debugMode: serverService.debugMode,
       saveDraw: serverService.saveDraw,
       saveOnError: serverService.saveOnError,
+      saveRaw: serverService.saveRaw,
       shortcutTarget: shortcutService.isTarget,
 
       interface: rootService.resourceRoots.map(root => root.interfaceRelative),

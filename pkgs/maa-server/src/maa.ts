@@ -16,6 +16,7 @@ import {
 import { ipc } from './apis'
 import { option } from './options'
 import { logger } from './server'
+import { RawImageSaver } from './tools/rawImage'
 import { releaseQuickRecoSession } from './tools/reco'
 import { convertImage } from './tools/utils'
 
@@ -24,7 +25,8 @@ export async function initMaa() {
   await import(url.pathToFileURL(importTarget).toString())
 
   logger.info(maa.Global.version)
-  maa.Global.debug_mode = option.debugMode
+  // 识别原图只在调试模式下产出（Recognizer 编成 PNG 放进识别详情），存原图要连带打开
+  maa.Global.debug_mode = option.debugMode || !!option.saveRaw
   maa.Global.log_dir = option.maaLog
   maa.Global.save_draw = option.saveDraw
   maa.Global.save_on_error = option.saveOnError
@@ -347,6 +349,19 @@ export async function setupInst(
       logger.warn(`pushNotify ${handle} failed: ${err}`)
     }
   })
+  if (option.saveRaw) {
+    const saver = new RawImageSaver(path.join(option.maaLog, 'vision'), logger)
+    tasker.add_context_sink((_, msg) => {
+      if (msg.msg !== 'Recognition.Succeeded' && msg.msg !== 'Recognition.Failed') {
+        return
+      }
+      void saver.enqueue(
+        msg.name,
+        msg.reco_id,
+        () => tasker.recognition_detail(String(msg.reco_id) as maa.RecoId)?.raw
+      )
+    })
+  }
 
   cache = undefined
   cacheKey = undefined

@@ -33,7 +33,7 @@
 - `{Panel}HostToWeb` — Host → Webview 消息
 - `{Panel}WebToHost` — Webview → Host 消息
 
-Control 协议通过 `ControlHostState.saveDraw` 同步识别绘图落盘状态、`ControlHostState.saveOnError` 同步失败现场截图落盘状态，并分别使用 `switch-save-draw`、`switch-save-on-error` Toolkit target 请求切换；`shortcutTarget` 标识当前窗口是否持有全局快捷键目标租约，`activate-shortcuts` 用于取得该租约。`ControlHostState` 还携带 `taskConfigs` 摘要与 `activeTaskConfig` 激活 id，供侧边栏显示配置下拉。
+Control 协议通过 `ControlHostState.saveDraw` 同步识别绘图落盘状态、`ControlHostState.saveOnError` 同步失败现场截图落盘状态、`ControlHostState.saveRaw` 同步识别原图落盘状态，并分别使用 `switch-save-draw`、`switch-save-on-error`、`switch-save-raw` Toolkit target 请求切换；`shortcutTarget` 标识当前窗口是否持有全局快捷键目标租约，`activate-shortcuts` 用于取得该租约。`ControlHostState` 还携带 `taskConfigs` 摘要与 `activeTaskConfig` 激活 id，供侧边栏显示配置下拉。
 
 Task 协议（`src/webview/task.ts`）定义任务配置面板：
 

@@ -13,6 +13,7 @@ export type ControlHostState = HostStateBase & {
   debugMode?: boolean
   saveDraw?: boolean
   saveOnError?: boolean
+  saveRaw?: boolean
   shortcutTarget?: boolean
 
   interface?: string[]
@@ -51,6 +52,7 @@ export type ToolkitJumpTarget =
   | 'switch-debug-mode'
   | 'switch-save-draw'
   | 'switch-save-on-error'
+  | 'switch-save-raw'
   | 'activate-shortcuts'
 
 export type InterfaceRevealOption =

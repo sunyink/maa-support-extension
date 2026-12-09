@@ -6,6 +6,8 @@ export let option: {
   debugMode: boolean
   saveDraw: boolean
   saveOnError: boolean
+  // 旧版插件不传这一项
+  saveRaw?: boolean
 }
 
 export function initOptions() {

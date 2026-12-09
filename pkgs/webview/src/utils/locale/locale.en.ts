@@ -14,6 +14,7 @@ export default {
   'maa.control.toolkit.toggle-debug-mode': 'Toggle Debug Mode',
   'maa.control.toolkit.toggle-save-draw': 'Save Recognition Draws',
   'maa.control.toolkit.toggle-save-on-error': 'Save Failure Screenshots',
+  'maa.control.toolkit.toggle-save-raw': 'Save Recognition Raw Images',
   'maa.control.toolkit.activate-shortcuts': 'Activate Global Shortcuts',
   'maa.control.toolkit.shortcuts-active': 'Global Shortcuts Active',
   'maa.control.interface.interface': 'Interface',
@@ -52,6 +53,8 @@ export default {
     'Save annotated recognition images (draws) to disk; this may create many files and use significant disk space',
   'maa.control.tooltip.toggle-save-on-error':
     'Save the on-screen screenshot to the on_error subdirectory of the log dir (e.g. debug/on_error) when a task fails, to help diagnose failures',
+  'maa.control.tooltip.toggle-save-raw':
+    'Save the raw screenshot used by each recognition (lossless PNG, no annotations) to the vision subdirectory of the log dir, named like the recognition draws but with .png; also turns on the framework debug mode. About 1 MB each, long runs can use a lot of disk space',
   'maa.control.tooltip.activate-shortcuts':
     'Make this VS Code window the sole target for Maa global shortcuts',
   'maa.control.interface.select-interface': 'Select interface',

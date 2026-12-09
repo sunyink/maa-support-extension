@@ -10,7 +10,7 @@
 src/
 ├── index.ts          # 入口: 安装 source-map → initOptions() → initServer() → initMaa()
 ├── options.ts        # 启动配置: 解析 process.argv[2] (base64 JSON)
-│                     #   { id, port, module, maaLog, debugMode, saveDraw, saveOnError }
+│                     #   { id, port, module, maaLog, debugMode, saveDraw, saveOnError, saveRaw }
 ├── server.ts         # TCP/RPC 传输层
 │                     #   - 连接 127.0.0.1:{port}
 │                     #   - 创建 vscode-jsonrpc MessageConnection
@@ -41,7 +41,7 @@ src/
 
 ```
 1. node server.mjs <base64-json>
-2. index.ts → initOptions()     # 解析 base64 JSON → { id, port, module, maaLog, debugMode, saveDraw, saveOnError }
+2. index.ts → initOptions()     # 解析 base64 JSON → { id, port, module, maaLog, debugMode, saveDraw, saveOnError, saveRaw }
 3. index.ts → initServer()      # 创建 TCP 连接到 127.0.0.1:{port}
                                  #   建立 vscode-jsonrpc MessageConnection
                                  #   发送 initNoti (包含 client id)
@@ -89,3 +89,5 @@ src/
 ## 全局配置
 
 `initMaa()` 将启动参数 `saveDraw` 直接写入 MaaFramework 的全局 `save_draw`。启用后识别绘制图像由 MaaFramework 保存到 `log_dir/vision`。`saveOnError` 同理写入全局 `save_on_error`：启用后任务失败时由 MaaFramework 将现场截图保存到 `log_dir/on_error`（默认开启，与 MaaToolkit 项目接口层的默认一致；原生裸 API 默认关闭，此透传使插件与 toolkit 宿主行为对齐）。
+
+`saveRaw` 不是框架选项：框架的绘图固定编码为 JPEG，原图则只在调试模式下由识别器编码为 PNG 存进识别详情。所以 `saveRaw` 开启时 `debug_mode` 取 `debugMode || saveRaw`，调试实例额外挂一个 context sink，在 `Recognition.Succeeded/Failed`（框架的 `Node.Recognition.*`，NodeJS 绑定去掉了 `Node.` 前缀）时取 `recognition_detail(reco_id).raw` 写到 `log_dir/vision/<时刻>_<节点名>_<reco_id>.png`（`tools/rawImage.ts`）。写盘排队异步执行，不在框架回调里进行；与上一张字节相同的原图（同一次截图上的多个候选）改为硬链接。

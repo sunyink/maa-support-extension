@@ -36,6 +36,7 @@ export class ServerService extends BaseService {
   debugMode: boolean
   saveDraw: boolean
   saveOnError: boolean
+  saveRaw: boolean
   maaLogDir: string | null
 
   instMap: Record<string, WebviewLaunchPanel>
@@ -57,6 +58,7 @@ export class ServerService extends BaseService {
     this.debugMode = stateService.state.debugMode ?? true
     this.saveDraw = stateService.state.saveDraw ?? false
     this.saveOnError = stateService.state.saveOnError ?? true
+    this.saveRaw = stateService.state.saveRaw ?? false
     this.maaLogDir = null
 
     this.instMap = {}
@@ -178,6 +180,22 @@ export class ServerService extends BaseService {
     }
   }
 
+  switchSaveRaw(saveRaw?: boolean) {
+    if (saveRaw === undefined) {
+      saveRaw = !this.saveRaw
+    }
+    if (saveRaw !== this.saveRaw) {
+      this.kill()
+      this.saveRaw = saveRaw
+
+      stateService.reduce({
+        saveRaw
+      })
+      this.pushStatus(false)
+      statusBarService.showServerStatus('close')
+    }
+  }
+
   async setupServer() {
     statusBarService.showServerStatus('loading~spin')
     const maaLogDir = await rootService.resolveMaaLogDir()
@@ -188,7 +206,8 @@ export class ServerService extends BaseService {
         maaLog: maaLogDir.fsPath,
         debugMode: this.debugMode,
         saveDraw: this.saveDraw,
-        saveOnError: this.saveOnError
+        saveOnError: this.saveOnError,
+        saveRaw: this.saveRaw
       })) &&
       this.rpc.conn
     ) {

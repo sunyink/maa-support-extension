@@ -7,6 +7,7 @@ export type State = {
   debugMode?: boolean
   saveDraw?: boolean
   saveOnError?: boolean
+  saveRaw?: boolean
 
   activeWorkspace?: string
   activeInterface?: string
